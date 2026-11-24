@@ -547,3 +547,98 @@ section { position: relative; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* =========================================================
+   SCROLL CHOREOGRAPHY (mirrors the reference motion)
+   1) fly-in: façade zooms toward floor 24 → dissolves into the interior → room chooser
+   2) tour: pinned, one room per viewport, look-around pan, dip-to-black between rooms
+   3) views: pinned, scrolling advances the clock from dusk to night
+   All values are driven from app.js (lerped scroll progress).
+   ========================================================= */
+.fly { position: relative; height: 360vh; }
+.fly__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; background: #05070b; }
+.fly__facade, .fly__interior { position: absolute; inset: 0; will-change: transform, opacity, filter; }
+.fly__facade { transform-origin: var(--ox, 60%) var(--oy, 40%); }
+.fly .hero__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; animation: none; transform: none; }
+.fly__interior { opacity: 0; }
+.fly__interior img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.4) saturate(.9); }
+.fly__shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(8,12,20,.86) 0%, rgba(8,12,20,.45) 42%, rgba(8,12,20,0) 70%), linear-gradient(0deg, rgba(8,12,20,.9) 0%, rgba(8,12,20,0) 40%); }
+.fly .hero__content { position: absolute; left: 0; bottom: 0; will-change: transform, opacity; }
+.fly .floorpick { will-change: transform, opacity; }
+.fly__target { position: absolute; left: var(--ox, 60%); top: var(--oy, 40%); width: 0; height: 0; opacity: 0; pointer-events: none; }
+.fly__target span { position: absolute; width: 58px; height: 58px; margin: -29px; border-radius: 50%; border: 1px solid rgba(255,255,255,.9); box-shadow: 0 0 0 6px rgba(255,255,255,.08), 0 0 30px rgba(255,210,150,.35); }
+.fly__target span::after { content: ""; position: absolute; inset: 24px; border-radius: 50%; background: #fff; }
+.fly__target em { position: absolute; left: 42px; top: -9px; white-space: nowrap; font: 600 10.5px/1 var(--sans); font-style: normal; letter-spacing: .24em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.7); }
+.fly__choose { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 30px; text-align: center; padding: 84px var(--gutter) 30px; opacity: 0; pointer-events: none; will-change: transform, opacity; }
+.fly__choose.is-live { pointer-events: auto; }
+.fly__choose .title { color: #fff; font-size: clamp(32px, 3.8vw, 56px); }
+.fly__choose .section-head { padding: 0; }
+.fly__cue { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; font: 600 10px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.fly__cue i { position: relative; width: 1px; height: 46px; background: rgba(255,255,255,.2); overflow: hidden; }
+.fly__cue i::after { content: ""; position: absolute; left: 0; top: -30%; width: 1px; height: 30%; background: var(--gold-2); animation: drip 2.2s var(--ease) infinite; }
+.fly__anchor { position: absolute; left: 0; bottom: 0; width: 1px; height: 100vh; pointer-events: none; }
+
+.tour { position: relative; height: calc(var(--rooms, 6) * 100vh + 40vh); background: #000; }
+.tour__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #000; touch-action: pan-y; cursor: grab; }
+.tour__sticky.is-dragging { cursor: grabbing; }
+.tour__slide { position: absolute; inset: 0; margin: 0; opacity: 0; will-change: opacity; overflow: hidden; }
+.tour__slide img { position: absolute; top: -3%; left: -14%; width: 128%; max-width: none; height: 106%; object-fit: cover; will-change: transform; user-select: none; -webkit-user-drag: none; }
+.tour__slide--contain .tour__blur { position: absolute; inset: -60px; background-size: cover; background-position: center; filter: blur(40px) brightness(.45); }
+.tour__slide--contain img { top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; }
+.tour__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(5,7,11,.85) 0%, rgba(5,7,11,0) 45%), linear-gradient(180deg, rgba(5,7,11,.65) 0%, rgba(5,7,11,0) 24%); }
+.tour__top { position: absolute; top: 84px; left: var(--gutter); display: flex; gap: 18px; align-items: baseline; }
+.tour__count { margin: 0; font: 400 18px/1 var(--serif); color: rgba(255,255,255,.75); font-variant-numeric: tabular-nums; }
+.here--tour { top: 76px; }
+.tour__cap { position: absolute; left: var(--gutter); bottom: 120px; max-width: min(620px, 82vw); }
+.tour__cap.is-swap > * { animation: rise .8s var(--ease) both; }
+.tour__cap.is-swap > :nth-child(2) { animation-delay: .06s; }
+.tour__cap.is-swap > :nth-child(3) { animation-delay: .12s; }
+.tour__title { font: 400 clamp(52px, 8.4vw, 128px)/.9 var(--serif); margin: 10px 0 14px; color: #fff; letter-spacing: -.01em; }
+.tour__desc { margin: 0; color: rgba(255,255,255,.82); max-width: 480px; font-size: 15.5px; }
+.tour__look { position: absolute; right: var(--gutter); bottom: 86px; display: flex; align-items: center; gap: 10px; font: 600 10px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.tour__look i { width: 34px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-2), transparent); animation: sway 2.6s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+.tour__rail { position: absolute; right: var(--gutter); bottom: 28px; display: flex; gap: 6px; max-width: calc(100vw - 2 * var(--gutter)); overflow-x: auto; scrollbar-width: none; }
+.tour__rail::-webkit-scrollbar { display: none; }
+.tour__rail button { flex: none; padding: 11px 16px; border: 1px solid rgba(255,255,255,.22); border-radius: 2px; font: 600 10.5px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.8); background: rgba(10,14,22,.35); backdrop-filter: blur(8px); transition: all .3s; }
+.tour__rail button:hover { border-color: var(--gold-2); color: #fff; }
+.tour__rail button[aria-current="true"] { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.tour__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.08); }
+.tour__bar span { display: block; height: 100%; width: 0; background: var(--gold); }
+
+.views { height: 240vh; padding: 0; }
+.views__sticky { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 86px var(--gutter) 34px; }
+.views__head { margin-bottom: 30px; }
+.views__title { font-size: clamp(42px, 5.6vw, 92px); }
+.window__glass { aspect-ratio: 16 / 9; width: 100%; }
+
+/* viewer (amenities / real photos): look-around pan instead of a static zoom */
+.slide:not(.slide--contain) img { transform: none; transition: none; animation: look 18s ease-in-out infinite alternate; width: 100%; height: 100%; }
+@keyframes look { from { transform: scale(1.2) translateX(4.5%); } to { transform: scale(1.2) translateX(-4.5%); } }
+
+/* parallax on amenity cards (JS sets --py) */
+.am img { transform: translateY(var(--py, 0px)) scale(var(--s, 1.14)); transition: filter .6s; }
+.am:hover img { transform: translateY(var(--py, 0px)) scale(1.2); }
+
+@media (max-width: 860px) {
+  .fly { height: 300vh; }
+  .fly .floorpick { display: none; }
+  .fly .hero__content { padding-bottom: 96px; }
+  .fly__shade { background: linear-gradient(0deg, rgba(8,12,20,.97) 0%, rgba(8,12,20,.8) 45%, rgba(8,12,20,.3) 75%, rgba(8,12,20,.1) 100%); }
+  .fly__choose { gap: 18px; padding-top: 74px; }
+  .fly__choose .chooser__top .micro--soft { display: none; }
+  .tour__cap { bottom: 96px; right: var(--gutter); }
+  .tour__look { display: none; }
+  .tour__rail { left: var(--gutter); right: var(--gutter); bottom: 22px; }
+  .tour__top { top: 74px; }
+  .views { height: auto; }
+  .views__sticky { position: relative; min-height: 0; padding: 90px var(--gutter); }
+  .window__glass { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 640px) {
+  .here--tour { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide:not(.slide--contain) img { animation: none; transform: none; }
+}

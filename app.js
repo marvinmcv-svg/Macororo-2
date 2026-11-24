@@ -113,8 +113,9 @@ function buildSchematic(host, onPick) {
     host.append(b);
   }
 }
-buildSchematic($('[data-schematic="chooser"]'), (id) => go(`#/residencias/${id}`));
-buildSchematic($('[data-schematic="mini"]'), (id) => go(`#/residencias/${id}`, true));
+buildSchematic($('[data-schematic="chooser"]'), (id) => scrollToRoom(id));
+buildSchematic($('[data-schematic="mini"]'), (id) => { closeViewer(); scrollToRoom(id); });
+buildSchematic($('[data-schematic="tour"]'), (id) => scrollToRoom(id));
 
 /* ------------------------------------------------------------------
    Amenity grid + real strip
@@ -266,6 +267,7 @@ function go(hash, replace = false) {
 }
 function route() {
   const m = location.hash.match(/^#\/(residencias|amenidades|real)(?:\/([\w-]+))?/);
+  if (m && m[1] === "residencias") { if (!V.root.hidden) closeViewer(); scrollToRoom(m[2] || ROOM_ORDER[0], true); return; }
   if (m) { openViewer(); renderViewer(m[1], m[2]); }
   else if (!V.root.hidden) { V.root.hidden = true; V.stage.innerHTML = ""; V.tabs.innerHTML = ""; V.set = null; popLayer(V.root); }
 }
@@ -295,7 +297,7 @@ const ENTRIES = [
   ...[["residencias", "Residencias", "Elegí un ambiente"], ["disponible", "Piso 24 disponible", "102 m² · US$ 165.000"], ["amenidades", "Amenidades", "Piscinas, spa, gimnasio"],
       ["vistas", "Vistas", "Del atardecer a la noche"], ["ubicacion", "Ubicación", "Av. Beni · Zona Norte"], ["recorrido", "Recorrido real", "Video y fotos reales"], ["visita", "Agendar visita", "Visita privada"]]
     .map(([id, t, s]) => ({ g: "Secciones", t, s, icon: "§", run: scrollToId(id) })),
-  ...ROOM_ORDER.map((id) => ROOMS.find((r) => r.id === id)).map((r) => ({ g: "Ambientes · Piso 24", t: r.name, s: "Vista inmersiva", img: r.img, run: () => go(`#/residencias/${r.id}`) })),
+  ...ROOM_ORDER.map((id) => ROOMS.find((r) => r.id === id)).map((r) => ({ g: "Ambientes · Piso 24", t: r.name, s: "Recorrido inmersivo", img: r.img, run: () => scrollToRoom(r.id) })),
   ...AMENITIES.map((a) => ({ g: "Amenidades", t: a.name, s: "Pantalla completa", img: a.img, run: () => go(`#/amenidades/${a.id}`) })),
   { g: "Acciones", t: "Ver plano real", s: "Tipología 1 dormitorio", icon: "⌗", run: openPlan },
   { g: "Acciones", t: "Cómo llegar", s: "Abrir en Google Maps", icon: "↗", run: () => open($('a[href*="google.com/maps"]').href, "_blank", "noopener") },
@@ -362,7 +364,11 @@ $("[data-menu]").addEventListener("click", (e) => {
 $$(".nav__links a").forEach((a) => a.addEventListener("click", () => { nav.classList.remove("is-open"); $("[data-menu]").setAttribute("aria-expanded", "false"); }));
 const navMap = new Map($$(".nav__links a").map((a) => [a.getAttribute("href").slice(1), a]));
 const secIO = new IntersectionObserver((entries) => {
-  entries.forEach((en) => { if (en.isIntersecting) navMap.forEach((a, id) => a.classList.toggle("is-active", id === en.target.id)); });
+  entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const key = en.target.dataset.nav || en.target.id;
+    navMap.forEach((a, id) => a.classList.toggle("is-active", id === key));
+  });
 }, { rootMargin: "-45% 0px -50% 0px" });
 $$("main > section[id]").forEach((s) => secIO.observe(s));
 
@@ -381,7 +387,7 @@ const chip = $("[data-view-chip]");
 const win = $("[data-window]");
 const segBtns = $$("[data-view-set]");
 function applyTime(min) {
-  const h = Math.floor(min / 60), m = Math.round(min % 60);
+  const total = Math.round(min), h = Math.floor(total / 60), m = total % 60;
   clockOut.textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
   const dusk = smooth(1035, 1125, min) * (1 - smooth(1170, 1245, min));
   const night = smooth(1140, 1320, min);
@@ -485,5 +491,208 @@ form.addEventListener("submit", async (e) => {
   btn.disabled = false;
 });
 
-/* Boot: honour deep links like /#/residencias/cocina */
+/* ==================================================================
+   SCROLL CHOREOGRAPHY
+   Native scroll sets targets; a rAF loop lerps toward them so every
+   sequence glides (the "cinematic" feel of the reference).
+   ================================================================== */
+const VH = () => innerHeight;
+const LERP = reduceMotion ? 1 : 0.1;
+const progressOf = (sec) => {                 // 0→1 while a tall section is pinned
+  const r = sec.getBoundingClientRect();
+  return clamp(-r.top / Math.max(1, r.height - VH()));
+};
+
+/* ---------- 1) Fly-in ---------- */
+const FLY = {
+  sec: $("[data-fly]"), facade: $("[data-fly-facade]"), interior: $("[data-fly-interior]"),
+  shade: $("[data-fly-shade]"), target: $("[data-fly-target]"), intro: $$("[data-fly-intro]"),
+  choose: $("[data-fly-choose]"), cue: $("[data-fly-cue]"), cur: 0,
+};
+function renderFly(p) {
+  const zoomK = Math.pow(clamp(p / 0.62), 2.1);                   // accelerating push toward floor 24
+  const out = smooth(0.48, 0.66, p);                              // façade dissolves
+  FLY.facade.style.transform = `scale(${1 + 3.6 * zoomK})`;
+  FLY.facade.style.opacity = String(1 - out);
+  FLY.facade.style.filter = `blur(${(smooth(0.42, 0.64, p) * 7).toFixed(2)}px)`;
+
+  const into = smooth(0.5, 0.72, p);                              // interior resolves behind the glass
+  FLY.interior.style.opacity = String(into);
+  FLY.interior.style.transform = `scale(${1.3 - 0.22 * smooth(0.5, 1, p)})`;
+
+  const intro = smooth(0.02, 0.2, p);
+  FLY.intro.forEach((n) => { n.style.opacity = String(1 - intro); n.style.transform = `translateY(${-70 * intro}px)`; });
+  FLY.shade.style.opacity = String(1 - smooth(0.12, 0.4, p));
+  FLY.cue.style.opacity = String(1 - smooth(0.01, 0.08, p));
+
+  const ring = smooth(0.08, 0.18, p) * (1 - smooth(0.36, 0.48, p));
+  FLY.target.style.opacity = String(ring);
+  FLY.target.style.transform = `scale(${1 + smooth(0.18, 0.48, p) * 0.6})`;
+
+  const ch = smooth(0.72, 0.88, p);                               // the glass room chooser
+  FLY.choose.style.opacity = String(ch);
+  FLY.choose.style.transform = `translateY(${(1 - ch) * 48}px) scale(${0.96 + 0.04 * ch})`;
+  FLY.choose.classList.toggle("is-live", ch > 0.6);
+}
+
+/* ---------- 2) Room tour ---------- */
+const TOUR = {
+  sec: $("[data-tour]"), slidesHost: $("[data-tour-slides]"), rail: $("[data-tour-rail]"),
+  kicker: $("[data-tour-kicker]"), title: $("[data-tour-title]"), desc: $("[data-tour-desc]"),
+  count: $("[data-tour-count]"), bar: $("[data-tour-bar]"), cap: $("[data-tour-cap]"),
+  real: $("[data-tour-real]"), here: $('[data-schematic="tour"]'),
+  rooms: ROOM_ORDER.map((id) => ROOMS.find((r) => r.id === id)),
+  slides: [], cur: 0, index: -1, drag: 0, dragTarget: 0,
+};
+TOUR.sec.style.setProperty("--rooms", TOUR.rooms.length);
+TOUR.rooms.forEach((r, k) => {
+  const fig = el("figure", { class: `tour__slide${r.contain ? " tour__slide--contain" : ""}` });
+  if (r.contain) fig.append(el("div", { class: "tour__blur", style: { backgroundImage: `url(${IMG(r.img)})` } }));
+  fig.append(el("img", { src: IMG(r.img), alt: `${r.name} — piso 24, Macororó 16|17`, loading: k < 2 ? "eager" : "lazy", draggable: "false" }));
+  TOUR.slidesHost.append(fig); TOUR.slides.push(fig);
+  const b = el("button", { type: "button", "data-id": r.id }, r.name);
+  b.addEventListener("click", () => scrollToRoom(r.id));
+  TOUR.rail.append(b);
+});
+const REAL_FOR = { living: "living", cocina: "cocina", suite: "dormitorio" };
+TOUR.real.addEventListener("click", () => go(`#/real/${REAL_FOR[TOUR.rooms[TOUR.index].id]}`));
+
+function scrollToRoom(id, instant = false) {
+  const k = Math.max(0, ROOM_ORDER.indexOf(id));
+  const top = TOUR.sec.getBoundingClientRect().top + scrollY;
+  const range = TOUR.sec.offsetHeight - VH();
+  const y = top + ((k + 0.5) / TOUR.rooms.length) * range;
+  scrollTo({ top: y, behavior: instant || reduceMotion ? "auto" : "smooth" });
+}
+
+function setRoom(i) {
+  if (i === TOUR.index) return;
+  TOUR.index = i;
+  const r = TOUR.rooms[i];
+  TOUR.kicker.textContent = `Piso 24 · ${String(i + 1).padStart(2, "0")}`;
+  TOUR.title.textContent = r.name;
+  TOUR.desc.textContent = r.desc;
+  TOUR.count.textContent = `${String(i + 1).padStart(2, "0")} / ${String(TOUR.rooms.length).padStart(2, "0")}`;
+  TOUR.cap.classList.remove("is-swap"); void TOUR.cap.offsetWidth; TOUR.cap.classList.add("is-swap");
+  $$("button", TOUR.rail).forEach((b) => b.setAttribute("aria-current", String(b.dataset.id === r.id)));
+  const on = $(`button[data-id="${r.id}"]`, TOUR.rail);
+  TOUR.rail.scrollTo({ left: on.offsetLeft - TOUR.rail.clientWidth / 2 + on.offsetWidth / 2, behavior: "smooth" });
+  $$(".room", TOUR.here).forEach((n) => n.classList.toggle("is-current", n.dataset.room === r.id));
+  const realId = REAL_FOR[r.id];
+  TOUR.real.hidden = !realId;
+  if (realId) $("img", TOUR.real).src = IMG(`real-${realId === "dormitorio" ? "dormitorio" : realId}`);
+  TOUR.dragTarget = 0;
+}
+
+function renderTour(p, inView) {
+  const n = TOUR.rooms.length;
+  const pos = clamp(p * n, 0, n - 1e-4);
+  const i = Math.floor(pos);
+  TOUR.slides.forEach((fig, k) => {
+    // dip to black between rooms: both neighbours fade out around the boundary
+    let d = Math.abs(pos - (k + 0.5));
+    if ((k === 0 && pos < 0.5) || (k === n - 1 && pos > n - 0.5)) d = 0;
+    const o = clamp(1 - (d - 0.4) / 0.1);
+    fig.style.opacity = o.toFixed(3);
+    if (o > 0 && !fig.classList.contains("tour__slide--contain")) {
+      const local = clamp(pos - k);                                 // 0→1 across this room's scroll
+      const pan = 7 - 14 * local + TOUR.drag;                       // look-around: sweep right→left
+      fig.firstElementChild.style.transform = `translate3d(${clamp(pan, -10.5, 10.5)}%,0,0) scale(${1.04 - 0.04 * local})`;
+    } else if (o > 0) {
+      fig.lastElementChild.style.transform = `scale(${1 + 0.04 * (1 - clamp(pos - k))})`;
+    }
+  });
+  TOUR.bar.style.width = `${p * 100}%`;
+  setRoom(i);
+  if (inView) {
+    const h = `#/residencias/${TOUR.rooms[i].id}`;
+    if (location.hash !== h) history.replaceState(null, "", h);
+  }
+}
+
+/* drag to look around (desktop + touch-horizontal) */
+(() => {
+  const st = $(".tour__sticky");
+  let x0 = null, base = 0;
+  st.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button, a")) return;
+    x0 = e.clientX; base = TOUR.dragTarget; st.classList.add("is-dragging");
+  });
+  addEventListener("pointermove", (e) => {
+    if (x0 == null) return;
+    TOUR.dragTarget = clamp(base + ((e.clientX - x0) / innerWidth) * 18, -7, 7);
+    kick();
+  });
+  addEventListener("pointerup", () => { x0 = null; st.classList.remove("is-dragging"); });
+})();
+
+/* ---------- 3) Views: scroll advances the clock ---------- */
+const VIEWS = { sec: $("[data-views]"), cur: null, last: null };
+function viewsProgress() {
+  const r = VIEWS.sec.getBoundingClientRect();
+  const pinned = VIEWS.sec.offsetHeight > VH() * 1.4;
+  return pinned ? clamp(-r.top / (r.height - VH())) : clamp((VH() - r.top) / (r.height + VH()));
+}
+
+/* ---------- parallax ---------- */
+const PARALLAX = [...$$(".am img"), $(".units__media img")].filter(Boolean);
+function renderParallax() {
+  const vh = VH();
+  for (const img of PARALLAX) {
+    const r = img.parentElement.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > vh + 100) continue;
+    const off = ((r.top + r.height / 2) - vh / 2) * -0.07;
+    img.style.setProperty("--py", `${off.toFixed(1)}px`);
+    if (img.closest(".units__media")) img.style.transform = `translateY(${off.toFixed(1)}px) scale(1.08)`;
+  }
+}
+
+/* ---------- loop ---------- */
+let running = false;
+function frame() {
+  let busy = false;
+  const ease = (cur, tgt) => { const v = cur + (tgt - cur) * LERP; if (Math.abs(tgt - v) > 1e-4) busy = true; return Math.abs(tgt - v) > 1e-4 ? v : tgt; };
+
+  // fly
+  const fr = FLY.sec.getBoundingClientRect();
+  if (fr.bottom > -50) { FLY.cur = ease(FLY.cur, progressOf(FLY.sec)); renderFly(FLY.cur); }
+
+  // tour
+  const tr = TOUR.sec.getBoundingClientRect();
+  if (tr.bottom > -50 && tr.top < VH() + 50) {
+    TOUR.cur = ease(TOUR.cur, progressOf(TOUR.sec));
+    TOUR.drag = ease(TOUR.drag, TOUR.dragTarget);
+    renderTour(TOUR.cur, tr.top <= 1 && tr.bottom >= VH() - 1);
+  }
+
+  // views (scroll drives the time until the visitor grabs the slider/buttons)
+  const vp = viewsProgress();
+  if (VIEWS.last == null || Math.abs(vp - VIEWS.last) > 1e-4) {
+    VIEWS.last = vp;
+    const tgt = 1050 + (1380 - 1050) * smooth(0.08, 0.92, vp);
+    VIEWS.cur = VIEWS.cur == null ? tgt : VIEWS.cur;
+    VIEWS.tgt = tgt;
+  }
+  if (VIEWS.tgt != null && !VIEWS.manual) {
+    VIEWS.cur = ease(VIEWS.cur, VIEWS.tgt);
+    timeInput.value = VIEWS.cur; applyTime(VIEWS.cur);
+  }
+  // the hero tower only re-lights while the views section is on screen or after it
+  const vr = VIEWS.sec.getBoundingClientRect();
+  if (vr.top > VH()) document.documentElement.style.setProperty("--t", "0");
+
+  renderParallax();
+  if (busy) requestAnimationFrame(frame); else running = false;
+}
+function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+addEventListener("scroll", () => { VIEWS.manual = false; kick(); }, { passive: true });
+addEventListener("resize", kick);
+// manual control of the clock pauses scroll-driving until the next scroll
+timeInput.addEventListener("pointerdown", () => { VIEWS.manual = true; });
+segBtns.forEach((b) => b.addEventListener("click", () => { VIEWS.manual = true; }));
+
+/* Boot */
+FLY.cur = progressOf(FLY.sec); TOUR.cur = progressOf(TOUR.sec);
+setRoom(0);
+kick();
 route();

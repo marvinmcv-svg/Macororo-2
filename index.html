@@ -70,41 +70,94 @@
   </header>
 
   <main id="main">
-    <!-- ===== Hero ===== -->
-    <section class="hero" id="top" aria-label="Portada">
-      <div class="hero__media" aria-hidden="true">
-        <img src="assets/img/fachada.webp" alt="" class="hero__img" fetchpriority="high" />
-        <div class="hero__night"></div>
-      </div>
-      <div class="hero__shade" aria-hidden="true"></div>
-
-      <div class="hero__content">
-        <p class="eyebrow reveal">Grupo Macororó · Av. Beni · Zona Norte</p>
-        <h1 class="display reveal">El arte de vivir<br /><em>en lo más alto.</em></h1>
-        <p class="lead reveal">Dos torres de curvas blancas que ya forman parte del skyline cruceño. Departamentos a estrenar, amenidades de resort y la ciudad entera a tus pies.</p>
-        <div class="hero__ctas reveal">
-          <a class="btn btn--gold" href="#residencias">Explorar residencias</a>
-          <a class="btn btn--ghost" href="#recorrido">Ver recorrido real</a>
+    <!-- ===== Fly-in: hero → into the tower → choose a room (scroll-scrubbed) ===== -->
+    <section class="fly" id="top" aria-label="Portada" data-fly>
+      <div class="fly__sticky">
+        <div class="fly__facade" aria-hidden="true" data-fly-facade>
+          <img src="assets/img/fachada.webp" alt="" class="hero__img" fetchpriority="high" />
+          <div class="hero__night"></div>
         </div>
-      </div>
-
-      <aside class="floorpick reveal" aria-label="Unidad destacada">
-        <p class="micro">Unidad destacada</p>
-        <div class="floorpick__scale" aria-hidden="true">
-          <span class="floorpick__track"></span>
-          <span class="floorpick__dot"></span>
+        <div class="fly__interior" aria-hidden="true" data-fly-interior>
+          <img src="assets/img/living.webp" alt="" />
         </div>
-        <p class="floorpick__floor"><span>Piso</span> 24</p>
-        <ul class="floorpick__specs">
-          <li><strong>102</strong> m²</li>
-          <li><strong>3</strong> hab.</li>
-          <li><strong>1</strong> parqueo</li>
-        </ul>
-        <p class="floorpick__price">US$ 165.000</p>
-        <a class="link-arrow" href="#/residencias/living">Entrar al departamento</a>
-      </aside>
+        <div class="fly__shade" aria-hidden="true" data-fly-shade></div>
+        <div class="fly__target" aria-hidden="true" data-fly-target><span></span><em>Piso 24</em></div>
 
-      <div class="hero__scroll" aria-hidden="true"><span></span></div>
+        <div class="hero__content" data-fly-intro>
+          <p class="eyebrow">Grupo Macororó · Av. Beni · Zona Norte</p>
+          <h1 class="display">El arte de vivir<br /><em>en lo más alto.</em></h1>
+          <p class="lead">Dos torres de curvas blancas que ya forman parte del skyline cruceño. Departamentos a estrenar, amenidades de resort y la ciudad entera a tus pies.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--gold" href="#residencias">Entrar al piso 24</a>
+            <a class="btn btn--ghost" href="#recorrido">Ver recorrido real</a>
+          </div>
+        </div>
+
+        <aside class="floorpick" aria-label="Unidad destacada" data-fly-intro>
+          <p class="micro">Unidad destacada</p>
+          <div class="floorpick__scale" aria-hidden="true">
+            <span class="floorpick__track"></span>
+            <span class="floorpick__dot"></span>
+          </div>
+          <p class="floorpick__floor"><span>Piso</span> 24</p>
+          <ul class="floorpick__specs">
+            <li><strong>102</strong> m²</li>
+            <li><strong>3</strong> hab.</li>
+            <li><strong>1</strong> parqueo</li>
+          </ul>
+          <p class="floorpick__price">US$ 165.000</p>
+          <a class="link-arrow" href="#residencias">Entrar al departamento</a>
+        </aside>
+
+        <div class="fly__choose" data-fly-choose>
+          <header class="section-head">
+            <p class="eyebrow">Residencias · Piso 24</p>
+            <h2 class="title" id="res-title">Entrá. Elegí un ambiente.<br /><em>Cada uno se abre a su propia vista.</em></h2>
+          </header>
+          <div class="chooser" role="group" aria-labelledby="res-title">
+            <div class="chooser__top">
+              <span class="micro">Elegí un ambiente</span>
+              <span class="micro micro--soft">O seguí bajando para recorrerlos</span>
+            </div>
+            <div class="schematic" data-schematic="chooser"></div>
+            <div class="chooser__foot">
+              <span>Esquemático, sin escala · Fachada curva con balcón</span>
+              <button type="button" class="link-arrow" data-open-plan>Ver plano real</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fly__cue" aria-hidden="true" data-fly-cue><span>Deslizá</span><i></i></div>
+      </div>
+      <span class="fly__anchor" id="residencias" aria-hidden="true"></span>
+    </section>
+
+    <!-- ===== Room tour: full-bleed, look-around pan, dip to black (scroll-scrubbed) ===== -->
+    <section class="tour" id="tour" aria-label="Recorrido por el departamento" data-tour data-nav="residencias">
+      <div class="tour__sticky">
+        <div class="tour__slides" data-tour-slides></div>
+        <div class="tour__shade" aria-hidden="true"></div>
+        <div class="tour__top">
+          <p class="micro" data-tour-crumb>Residencias · Piso 24</p>
+          <p class="tour__count" data-tour-count>01 / 06</p>
+        </div>
+        <aside class="here here--tour">
+          <p class="micro">Estás aquí</p>
+          <div class="schematic schematic--mini" data-schematic="tour"></div>
+        </aside>
+        <div class="tour__cap" data-tour-cap>
+          <p class="micro" data-tour-kicker></p>
+          <h2 class="tour__title" data-tour-title></h2>
+          <p class="tour__desc" data-tour-desc></p>
+          <button type="button" class="real-toggle" data-tour-real hidden>
+            <img alt="" />
+            <span><strong>Foto real</strong>Así se ve hoy</span>
+          </button>
+        </div>
+        <div class="tour__look" aria-hidden="true"><i></i>Mirá alrededor</div>
+        <nav class="tour__rail" aria-label="Ambientes" data-tour-rail></nav>
+        <div class="tour__bar" aria-hidden="true"><span data-tour-bar></span></div>
+      </div>
     </section>
 
     <!-- ===== Marquee stats ===== -->
@@ -114,29 +167,6 @@
         <div class="stat"><span class="stat__n">A estrenar</span><span class="stat__l">Listo para mudarte</span></div>
         <div class="stat"><span class="stat__n">7+</span><span class="stat__l">Amenidades de resort</span></div>
         <div class="stat"><span class="stat__n">2do–3er</span><span class="stat__l">Anillo, sobre Av. Beni</span></div>
-      </div>
-    </section>
-
-    <!-- ===== Residencias ===== -->
-    <section class="residences" id="residencias" aria-labelledby="res-title">
-      <div class="residences__bg" aria-hidden="true"><img src="assets/img/living.webp" alt="" loading="lazy" /></div>
-      <div class="residences__inner">
-        <header class="section-head section-head--light">
-          <p class="eyebrow reveal">Residencias</p>
-          <h2 class="title reveal" id="res-title">Entrá. Elegí un ambiente.<br /><em>Cada uno se abre a su propia vista.</em></h2>
-        </header>
-
-        <div class="chooser reveal" role="group" aria-label="Elegí un ambiente">
-          <div class="chooser__top">
-            <span class="micro">Elegí un ambiente</span>
-            <span class="micro micro--soft">Cada ambiente abre una vista inmersiva</span>
-          </div>
-          <div class="schematic" data-schematic="chooser"></div>
-          <div class="chooser__foot">
-            <span>Esquemático, sin escala · Fachada curva con balcón</span>
-            <button type="button" class="link-arrow" data-open-plan>Ver plano real</button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -176,7 +206,8 @@
     </section>
 
     <!-- ===== Vistas ===== -->
-    <section class="views" id="vistas" aria-labelledby="views-title">
+    <section class="views" id="vistas" aria-labelledby="views-title" data-views>
+      <div class="views__sticky">
       <header class="views__head">
         <h2 class="views__title reveal" id="views-title">La ciudad entera,<br /><em>a lo ancho.</em></h2>
         <p class="body reveal">Desde los pisos altos, Santa Cruz se extiende verde hasta el horizonte. El vidrio enmarca la vista sin competir con ella.</p>
@@ -201,8 +232,9 @@
           <output class="clock" data-clock>17:30</output>
           <input class="time" type="range" min="1020" max="1380" step="2" value="1050" aria-label="Hora del día" data-time />
           <div class="time__legend"><span>Atardecer</span><span>Noche</span></div>
-          <p class="hint">Deslizá la hora para llevar la torre detrás de esta página del atardecer a la noche. Volvé arriba para verla en pantalla completa.</p>
+          <p class="hint">Seguí bajando —o deslizá la hora— para llevar la torre detrás de esta página del atardecer a la noche. Volvé arriba para verla en pantalla completa.</p>
         </div>
+      </div>
       </div>
     </section>
 
