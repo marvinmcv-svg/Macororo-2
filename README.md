@@ -4,6 +4,8 @@
 
 El sitio de Macororó se movió a `macororo.html` (`/macororo`) y se describe abajo.
 
+Publicado en Cloudflare Workers: <https://halden-peaks.marvinmcv.workers.dev>. Para actualizarlo, `npx wrangler deploy` (config en `wrangler.jsonc`; `.assetsignore` define qué archivos no se publican).
+
 ---
 
 # Macororó 16|17 · City Park — sitio web
