@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "halden-peaks",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Static files only. .assetsignore lists what stays private.
+  "assets": { "directory": ".", "html_handling": "auto-trailing-slash", "not_found_handling": "none" }
+}

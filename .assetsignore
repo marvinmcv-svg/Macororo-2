@@ -1,0 +1,11 @@
+.git
+.gitignore
+.assetsignore
+.wrangler
+.vercel
+.DS_Store
+node_modules
+supabase
+README.md
+vercel.json
+wrangler.jsonc
