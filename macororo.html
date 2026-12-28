@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Macororó 16|17 · City Park — Santa Cruz de la Sierra</title>
+  <meta name="description" content="Macororó 16|17 City Park: departamentos a estrenar en las torres más icónicas de Santa Cruz de la Sierra. Av. Beni, entre 2do y 3er anillo. Grupo Macororó." />
+  <meta name="theme-color" content="#0b1019" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Macororó 16|17 · El arte de vivir en lo más alto" />
+  <meta property="og:description" content="Departamentos a estrenar sobre Av. Beni, Santa Cruz de la Sierra. Explorá cada ambiente, las amenidades y la vista desde el piso 24." />
+  <meta property="og:image" content="assets/img/fachada.webp" />
+  <meta property="og:locale" content="es_BO" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/img/fachada.webp" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ApartmentComplex",
+    "name": "Macororó 16|17 City Park",
+    "description": "Dos torres residenciales a estrenar con amenidades sobre Av. Beni, Santa Cruz de la Sierra.",
+    "image": "assets/img/fachada.webp",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Beni, entre 2do y 3er anillo",
+      "addressLocality": "Santa Cruz de la Sierra",
+      "addressCountry": "BO"
+    },
+    "brand": { "@type": "Organization", "name": "Grupo Macororó", "url": "https://www.macororo.com/", "sameAs": ["https://www.instagram.com/grupo.macororo/"] },
+    "amenityFeature": [
+      {"@type":"LocationFeatureSpecification","name":"Piscina climatizada","value":true},
+      {"@type":"LocationFeatureSpecification","name":"Gimnasio","value":true},
+      {"@type":"LocationFeatureSpecification","name":"Spa","value":true},
+      {"@type":"LocationFeatureSpecification","name":"Kids club","value":true}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <!-- ===== Header ===== -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Macororó 16|17, inicio">
+      <span class="brand__word">MACORORÓ</span>
+      <span class="brand__sep" aria-hidden="true"></span>
+      <span class="brand__sub">16|17 · Santa Cruz</span>
+    </a>
+    <button class="goto" type="button" data-open-palette aria-label="Ir a… (Ctrl K)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <span>Ir a…</span><kbd data-kbd>⌘K</kbd>
+    </button>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#residencias">Residencias</a>
+      <a href="#amenidades">Amenidades</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#vistas">Vistas</a>
+    </nav>
+    <a class="btn btn--ghost nav__cta" href="#visita">Agendar visita</a>
+    <a class="nav__ig" href="https://www.instagram.com/grupo.macororo/" target="_blank" rel="noopener" aria-label="Instagram de Grupo Macororó">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="fill"/></svg>
+    </a>
+    <button class="nav__menu" type="button" aria-label="Abrir menú" aria-expanded="false" data-menu>
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- ===== Fly-in: hero → into the tower → choose a room (scroll-scrubbed) ===== -->
+    <section class="fly" id="top" aria-label="Portada" data-fly>
+      <div class="fly__sticky">
+        <div class="fly__facade" aria-hidden="true" data-fly-facade>
+          <img src="assets/img/fachada.webp" alt="" class="hero__img" fetchpriority="high" />
+          <div class="hero__night"></div>
+        </div>
+        <div class="fly__interior" aria-hidden="true" data-fly-interior>
+          <img src="assets/img/living.webp" alt="" />
+        </div>
+        <div class="fly__shade" aria-hidden="true" data-fly-shade></div>
+        <div class="fly__target" aria-hidden="true" data-fly-target><span></span><em>Piso 24</em></div>
+
+        <div class="hero__content" data-fly-intro>
+          <p class="eyebrow">Grupo Macororó · Av. Beni · Zona Norte</p>
+          <h1 class="display">El arte de vivir<br /><em>en lo más alto.</em></h1>
+          <p class="lead">Dos torres de curvas blancas que ya forman parte del skyline cruceño. Departamentos a estrenar, amenidades de resort y la ciudad entera a tus pies.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--gold" href="#residencias">Entrar al piso 24</a>
+            <a class="btn btn--ghost" href="#recorrido">Ver recorrido real</a>
+          </div>
+        </div>
+
+        <aside class="floorpick" aria-label="Unidad destacada" data-fly-intro>
+          <p class="micro">Unidad destacada</p>
+          <div class="floorpick__scale" aria-hidden="true">
+            <span class="floorpick__track"></span>
+            <span class="floorpick__dot"></span>
+          </div>
+          <p class="floorpick__floor"><span>Piso</span> 24</p>
+          <ul class="floorpick__specs">
+            <li><strong>102</strong> m²</li>
+            <li><strong>3</strong> hab.</li>
+            <li><strong>1</strong> parqueo</li>
+          </ul>
+          <p class="floorpick__price">US$ 165.000</p>
+          <a class="link-arrow" href="#residencias">Entrar al departamento</a>
+        </aside>
+
+        <div class="fly__choose" data-fly-choose>
+          <header class="section-head">
+            <p class="eyebrow">Residencias · Piso 24</p>
+            <h2 class="title" id="res-title">Entrá. Elegí un ambiente.<br /><em>Cada uno se abre a su propia vista.</em></h2>
+          </header>
+          <div class="chooser" role="group" aria-labelledby="res-title">
+            <div class="chooser__top">
+              <span class="micro">Elegí un ambiente</span>
+              <span class="micro micro--soft">O seguí bajando para recorrerlos</span>
+            </div>
+            <div class="schematic" data-schematic="chooser"></div>
+            <div class="chooser__foot">
+              <span>Esquemático, sin escala · Fachada curva con balcón</span>
+              <button type="button" class="link-arrow" data-open-plan>Ver plano real</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fly__cue" aria-hidden="true" data-fly-cue><span>Deslizá</span><i></i></div>
+      </div>
+      <span class="fly__anchor" id="residencias" aria-hidden="true"></span>
+    </section>
+
+    <!-- ===== Room tour: full-bleed, look-around pan, dip to black (scroll-scrubbed) ===== -->
+    <section class="tour" id="tour" aria-label="Recorrido por el departamento" data-tour data-nav="residencias">
+      <div class="tour__sticky">
+        <div class="tour__slides" data-tour-slides></div>
+        <div class="tour__shade" aria-hidden="true"></div>
+        <div class="tour__top">
+          <p class="micro" data-tour-crumb>Residencias · Piso 24</p>
+          <p class="tour__count" data-tour-count>01 / 06</p>
+        </div>
+        <aside class="here here--tour">
+          <p class="micro">Estás aquí</p>
+          <div class="schematic schematic--mini" data-schematic="tour"></div>
+        </aside>
+        <div class="tour__cap" data-tour-cap>
+          <p class="micro" data-tour-kicker></p>
+          <h2 class="tour__title" data-tour-title></h2>
+          <p class="tour__desc" data-tour-desc></p>
+          <button type="button" class="real-toggle" data-tour-real hidden>
+            <img alt="" />
+            <span><strong>Foto real</strong>Así se ve hoy</span>
+          </button>
+        </div>
+        <div class="tour__look" aria-hidden="true"><i></i>Mirá alrededor</div>
+        <nav class="tour__rail" aria-label="Ambientes" data-tour-rail></nav>
+        <div class="tour__bar" aria-hidden="true"><span data-tour-bar></span></div>
+      </div>
+    </section>
+
+    <!-- ===== Marquee stats ===== -->
+    <section class="stats" aria-label="En cifras">
+      <div class="stats__row">
+        <div class="stat"><span class="stat__n">16|17</span><span class="stat__l">Dos torres, un mismo City Park</span></div>
+        <div class="stat"><span class="stat__n">A estrenar</span><span class="stat__l">Listo para mudarte</span></div>
+        <div class="stat"><span class="stat__n">7+</span><span class="stat__l">Amenidades de resort</span></div>
+        <div class="stat"><span class="stat__n">2do–3er</span><span class="stat__l">Anillo, sobre Av. Beni</span></div>
+      </div>
+    </section>
+
+    <!-- ===== Tipologías / Unidad ===== -->
+    <section class="units" id="disponible" aria-labelledby="units-title">
+      <div class="units__grid">
+        <figure class="units__media reveal">
+          <img src="assets/img/render-1d.webp" alt="Render del living comedor de un departamento de 1 dormitorio en Macororó 16|17" loading="lazy" />
+          <figcaption>Departamento tipo · living comedor integrado</figcaption>
+        </figure>
+        <div class="units__copy">
+          <p class="eyebrow reveal">Disponible hoy</p>
+          <h2 class="title reveal" id="units-title">Piso 24.<br /><em>Tu próximo hogar.</em></h2>
+          <p class="body reveal">Departamento a estrenar con parqueo, en una de las ubicaciones con mayor plusvalía de Santa Cruz. Ventanales de piso a techo, porcelanato pulido, cocina con isla en granito negro y balcón con vista abierta a la ciudad.</p>
+          <dl class="specs reveal">
+            <div><dt>Superficie</dt><dd>102 m²</dd></div>
+            <div><dt>Habitaciones</dt><dd>3</dd></div>
+            <div><dt>Parqueo</dt><dd>Incluido</dd></div>
+            <div><dt>Precio</dt><dd>US$ 165.000</dd></div>
+          </dl>
+          <div class="units__ctas reveal">
+            <a class="btn btn--gold" href="#visita" data-interest="Piso 24 · 102 m²">Quiero visitarlo</a>
+            <button type="button" class="btn btn--line" data-open-plan>Ver plano</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Amenidades ===== -->
+    <section class="amenities" id="amenidades" aria-labelledby="am-title">
+      <header class="section-head">
+        <p class="eyebrow reveal">Amenidades</p>
+        <h2 class="title reveal" id="am-title">Un resort,<br /><em>a un ascensor de distancia.</em></h2>
+        <p class="body reveal">Piscinas, spa con chimenea, gimnasio con vista y espacios para cada edad. Tocá cualquiera para recorrerla en pantalla completa.</p>
+      </header>
+      <div class="am-grid" data-amenity-grid></div>
+    </section>
+
+    <!-- ===== Vistas ===== -->
+    <section class="views" id="vistas" aria-labelledby="views-title" data-views>
+      <div class="views__sticky">
+      <header class="views__head">
+        <h2 class="views__title reveal" id="views-title">La ciudad entera,<br /><em>a lo ancho.</em></h2>
+        <p class="body reveal">Desde los pisos altos, Santa Cruz se extiende verde hasta el horizonte. El vidrio enmarca la vista sin competir con ella.</p>
+      </header>
+      <div class="views__grid">
+        <div class="window reveal" data-window>
+          <div class="window__glass">
+            <img class="window__day" src="assets/img/real-vista.webp" alt="Vista real de la ciudad desde un departamento de Macororó 16|17" loading="lazy" />
+            <div class="window__dusk" aria-hidden="true"></div>
+            <img class="window__night" src="assets/img/piscina-noche.webp" alt="" aria-hidden="true" loading="lazy" />
+            <div class="window__reflect" aria-hidden="true"></div>
+          </div>
+          <span class="window__chip" data-view-chip>Día · Vista real desde la torre</span>
+        </div>
+        <div class="views__panel reveal">
+          <p class="micro">Fotografía</p>
+          <div class="seg" role="radiogroup" aria-label="Momento del día">
+            <button type="button" role="radio" aria-checked="true" data-view-set="day">Día</button>
+            <button type="button" role="radio" aria-checked="false" data-view-set="night">Noche</button>
+          </div>
+          <p class="micro micro--gap">La torre, detrás de esta página</p>
+          <output class="clock" data-clock>17:30</output>
+          <input class="time" type="range" min="1020" max="1380" step="2" value="1050" aria-label="Hora del día" data-time />
+          <div class="time__legend"><span>Atardecer</span><span>Noche</span></div>
+          <p class="hint">Seguí bajando —o deslizá la hora— para llevar la torre detrás de esta página del atardecer a la noche. Volvé arriba para verla en pantalla completa.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ===== Ubicación ===== -->
+    <section class="location" id="ubicacion" aria-labelledby="loc-title">
+      <div class="location__grid">
+        <div class="location__copy">
+          <p class="eyebrow reveal">Ubicación</p>
+          <h2 class="title reveal" id="loc-title">Zona Norte,<br /><em>donde la ciudad crece.</em></h2>
+          <p class="body reveal">Sobre Av. Beni, entre el 2do y 3er anillo: a pasos del Parque Los Cusis, con conexión directa a Av. Banzer y al Segundo Anillo.</p>
+          <ul class="places reveal">
+            <li><span>Av. Beni</span><em>Acceso principal</em></li>
+            <li><span>Parque Los Cusis</span><em>Áreas verdes, a pasos</em></li>
+            <li><span>Segundo Anillo</span><em>Conexión inmediata</em></li>
+            <li><span>Av. Banzer</span><em>Eje comercial norte</em></li>
+            <li><span>Calle Achachairú · Las Maras</span><em>Accesos laterales</em></li>
+          </ul>
+          <a class="btn btn--line reveal" href="https://www.google.com/maps/search/?api=1&query=Macoror%C3%B3%2016%2F17%2C%20Av.%20Beni%2C%20Santa%20Cruz%20de%20la%20Sierra" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+        <div class="maps reveal">
+          <div class="maps__tabs" role="tablist" aria-label="Mapas">
+            <button role="tab" aria-selected="true" data-map="0">Vista aérea</button>
+            <button role="tab" aria-selected="false" data-map="1">Masterplan</button>
+            <button role="tab" aria-selected="false" data-map="2">Las torres</button>
+          </div>
+          <div class="maps__stage">
+            <figure class="map is-on" data-map-panel="0">
+              <img src="assets/img/ubicacion.webp" alt="Vista aérea con Macororó 16|17 sobre Av. Beni, Parque Los Cusis y Segundo Anillo" loading="lazy" />
+              <span class="pin" style="left:55%;top:38.3%" aria-hidden="true"></span>
+            </figure>
+            <figure class="map" data-map-panel="1">
+              <img src="assets/img/masterplan.webp" alt="Masterplan de las áreas sociales: piscinas, gimnasio, salones y jardines" loading="lazy" />
+              <span class="pin" style="left:51.8%;top:44.7%" aria-hidden="true"></span>
+            </figure>
+            <figure class="map" data-map-panel="2">
+              <img src="assets/img/aereo-torres.webp" alt="Las torres Macororó 16 y 17 vistas desde el aire" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Recorrido real ===== -->
+    <section class="real" id="recorrido" aria-labelledby="real-title">
+      <div class="real__grid">
+        <div class="phone reveal">
+          <video src="assets/video/recorrido.mp4" poster="assets/video/recorrido-poster.webp" muted loop playsinline preload="none" data-autoplay aria-label="Recorrido real por un departamento de Macororó 16|17"></video>
+          <button type="button" class="phone__sound" data-video-toggle aria-label="Pausar video">❚❚</button>
+        </div>
+        <div class="real__copy">
+          <p class="eyebrow reveal">Recorrido real</p>
+          <h2 class="title reveal" id="real-title">A estrenar.<br /><em>Lo que ves es lo que recibís.</em></h2>
+          <p class="body reveal">Sin filtros: así se ven hoy los departamentos. Porcelanato, ventanales de piso a techo y la vista que te espera cada mañana.</p>
+          <div class="strip reveal" data-real-strip></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Trayectoria ===== -->
+    <section class="legacy" aria-labelledby="legacy-title">
+      <p class="eyebrow reveal">Grupo Macororó</p>
+      <h2 class="title reveal" id="legacy-title">La confianza <em>se construye.</em></h2>
+      <p class="body reveal">Un grupo empresarial boliviano que lleva décadas levantando los edificios que definen el norte cruceño.</p>
+      <ol class="timeline reveal">
+        <li>Macororó 10</li>
+        <li>Macororó 13|14</li>
+        <li>Macororó 15</li>
+        <li class="is-now">Macororó 16|17</li>
+        <li>Macororó 18</li>
+        <li>Macororó 19</li>
+      </ol>
+    </section>
+
+    <!-- ===== Visita privada ===== -->
+    <section class="visit" id="visita" aria-labelledby="visit-title">
+      <div class="visit__bg" aria-hidden="true"><img src="assets/img/piscina-noche.webp" alt="" loading="lazy" /></div>
+      <div class="visit__grid">
+        <div>
+          <p class="eyebrow reveal">Visita privada</p>
+          <h2 class="title reveal" id="visit-title">Vení a ver<br /><em>la ciudad desde arriba.</em></h2>
+          <p class="body reveal">Coordinamos una visita privada al departamento y a las amenidades, en el horario que te quede mejor.</p>
+        </div>
+        <form class="form reveal" data-lead-form novalidate>
+          <div class="field"><label for="f-name">Nombre</label><input id="f-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="f-phone">WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+591" /></div>
+          <div class="field"><label for="f-email">Email <span>(opcional)</span></label><input id="f-email" name="email" type="email" autocomplete="email" /></div>
+          <div class="field"><label for="f-interest">Me interesa</label>
+            <select id="f-interest" name="interest">
+              <option>Piso 24 · 102 m²</option>
+              <option>Departamento 1 dormitorio</option>
+              <option>Departamento 2 dormitorios</option>
+              <option>Departamento 3 dormitorios</option>
+              <option>Inversión</option>
+            </select>
+          </div>
+          <div class="field field--full"><label for="f-msg">Mensaje <span>(opcional)</span></label><textarea id="f-msg" name="message" rows="3" placeholder="Día y horario preferido…"></textarea></div>
+          <button class="btn btn--gold field--full" type="submit">Agendar visita privada</button>
+          <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__brand">
+      <span class="brand__word">MACORORÓ</span>
+      <span class="foot__sub">16|17 · City Park</span>
+    </div>
+    <p>Av. Beni, entre 2do y 3er anillo · Santa Cruz de la Sierra, Bolivia</p>
+    <div class="foot__links">
+      <a href="https://www.instagram.com/grupo.macororo/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.macororo.com/" target="_blank" rel="noopener">macororo.com</a>
+      <button type="button" data-open-palette>Ir a… <kbd data-kbd>⌘K</kbd></button>
+    </div>
+    <p class="foot__legal">Las imágenes de amenidades e interiores amueblados son renders ilustrativos. Precio y disponibilidad sujetos a confirmación.</p>
+  </footer>
+
+  <!-- ===== Immersive viewer ===== -->
+  <div class="viewer" data-viewer hidden role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+    <div class="viewer__stage" data-viewer-stage></div>
+    <div class="viewer__shade" aria-hidden="true"></div>
+    <div class="viewer__top">
+      <p class="micro" data-viewer-crumb></p>
+      <button type="button" class="viewer__close" data-viewer-close aria-label="Cerrar (Esc)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <aside class="here" data-viewer-here>
+      <p class="micro">Estás aquí</p>
+      <div class="schematic schematic--mini" data-schematic="mini"></div>
+    </aside>
+    <div class="viewer__caption">
+      <p class="micro" data-viewer-kicker></p>
+      <h2 class="viewer__title" id="viewer-title" data-viewer-title></h2>
+      <p class="viewer__desc" data-viewer-desc></p>
+      <button type="button" class="real-toggle" data-viewer-real hidden>
+        <img alt="" />
+        <span><strong>Foto real</strong>Así se ve hoy</span>
+      </button>
+    </div>
+    <nav class="viewer__tabs" aria-label="Ambientes">
+      <div class="viewer__tablist" data-viewer-tabs></div>
+      <div class="viewer__arrows">
+        <button type="button" data-viewer-prev aria-label="Anterior">‹</button>
+        <button type="button" data-viewer-next aria-label="Siguiente">›</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===== Plan modal ===== -->
+  <div class="plan" data-plan hidden role="dialog" aria-modal="true" aria-label="Plano real">
+    <div class="plan__card">
+      <button type="button" class="viewer__close" data-plan-close aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="micro">Plano real · Tipología 1 dormitorio</p>
+      <img src="assets/img/plano-1d.webp" alt="Plano del departamento: suite, baño, área de servicio, cocina, comedor, living y balcón" loading="lazy" />
+      <p class="plan__note">Living 3,20 m · Suite 2,95 × 4,65 m · Balcón 2,35 × 1,35 m · Baño 1,84 × 1,79 m. Medidas referenciales.</p>
+    </div>
+  </div>
+
+  <!-- ===== Command palette ===== -->
+  <div class="palette" data-palette hidden role="dialog" aria-modal="true" aria-label="Ir a">
+    <div class="palette__card">
+      <div class="palette__search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input type="text" placeholder="Ir a un ambiente, amenidad o sección…" aria-label="Buscar" data-palette-input autocomplete="off" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette__list" role="listbox" data-palette-list></ul>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

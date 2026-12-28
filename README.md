@@ -1,3 +1,11 @@
+# Halden Peaks · portada
+
+`index.html` es la portada de **Halden Peaks**: un viaje en ascensor controlado por scroll. Es un solo archivo (fuentes embebidas); las imágenes y los clips se cargan desde Higgsfield y `mp4box` desde unpkg.
+
+El sitio de Macororó se movió a `macororo.html` (`/macororo`) y se describe abajo.
+
+---
+
 # Macororó 16|17 · City Park — sitio web
 
 Sitio inmersivo para **Macororó 16|17** (Grupo Macororó, Santa Cruz de la Sierra).
@@ -18,7 +26,7 @@ Es estático y no tiene dependencias, así que se despliega tal cual en Vercel, 
 | **Visita privada** | Formulario de leads (ver configuración). |
 | **⌘K / Ctrl K / "/"** | Paleta "Ir a…" para saltar a cualquier ambiente, amenidad o sección. |
 
-Rutas profundas: `/#/residencias/cocina`, `/#/amenidades/spa`, `/#/real/balcon`.
+Rutas profundas: `/macororo#/residencias/cocina`, `/macororo#/amenidades/spa`, `/macororo#/real/balcon`.
 
 ## Correr localmente
 
